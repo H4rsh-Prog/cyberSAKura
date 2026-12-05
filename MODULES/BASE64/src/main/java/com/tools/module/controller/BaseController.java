@@ -4,7 +4,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.method.HandlerMethod;
@@ -13,7 +12,11 @@ import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandl
 
 @RestController
 public class BaseController {
-	@Autowired RequestMappingHandlerMapping mappings;
+	final RequestMappingHandlerMapping mappings;
+
+	BaseController(RequestMappingHandlerMapping mappings) {
+		this.mappings = mappings;
+	}
 
 	@RequestMapping("/routes")
 	public List<RouteInfo> getRoutes(){

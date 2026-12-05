@@ -7,11 +7,12 @@ import java.util.HashMap;
 import org.bouncycastle.util.Arrays;
 import org.springframework.stereotype.Service;
 
+import com.tools.module.model.ByteArrayWrapper;
 import com.tools.module.model.LZDTO;
 
 @Service
 public class DecompressionService {
-	private HashMap<byte[], Integer> cache_bytesToInt = new HashMap<byte[], Integer>();
+	private HashMap<ByteArrayWrapper, Integer> cache_bytesToInt = new HashMap<ByteArrayWrapper, Integer>();
 	
 	public byte[] decompressData(LZDTO compressedData) {
 		byte[] data = compressedData.data();
@@ -40,7 +41,11 @@ public class DecompressionService {
 		return dataBuffer.array();
 	}
 	private int bytesToInt(byte[] bytes) {
-		if(this.cache_bytesToInt.containsKey(bytes)) return this.cache_bytesToInt.get(bytes);
+		ByteArrayWrapper key = new ByteArrayWrapper(bytes);
+		Integer cached = cache_bytesToInt.get(key);
+		if (cached != null) {
+			return cached;
+		}
 		int intVal = 0;
 		for(byte b: bytes) {
 			intVal = (intVal<<8) | (b&0xFF);
@@ -51,7 +56,7 @@ public class DecompressionService {
 			 * 		i.e 00001001 00000000 (OR) 00000000 00001001 = 00001001 00001001
 			 * */
 		}
-		this.cache_bytesToInt.put(bytes, intVal);
+		this.cache_bytesToInt.put(key, intVal);
 		return intVal;
 	}
 }
