@@ -13,7 +13,6 @@ import com.cyberSAKura.gateway.userauth.UserEntity;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
-import tools.jackson.databind.ObjectMapper;
 
 @Service
 public class JwtService {

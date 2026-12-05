@@ -3,15 +3,19 @@ package com.tools.module.service;
 import java.util.ArrayList;
 import java.util.function.Function;
 
-import org.springframework.beans.factory.annotation.Autowired;
-
 import com.tools.module.model.ByteArrayWrapper;
 import com.tools.module.model.LZDTO;
 
 public class DriverService {
-	@Autowired DictionaryService dictionaryService;
-	@Autowired CompressionService compressor;
-	@Autowired DecompressionService decompressor;
+	final DictionaryService dictionaryService;
+	final CompressionService compressor;
+	final DecompressionService decompressor;
+
+	DriverService(DecompressionService decompressor, CompressionService compressor, DictionaryService dictionaryService) {
+		this.decompressor = decompressor;
+		this.compressor = compressor;
+		this.dictionaryService = dictionaryService;
+	}
 	
 	public LZDTO compressSinglePhase(byte[] data) {
 		ArrayList<byte[]> dictionary = (ArrayList<byte[]>) this.dictionaryService.createDictionaryDAC(data).stream().map(new Function<ByteArrayWrapper, byte[]>() {
@@ -19,7 +23,7 @@ public class DriverService {
 			public byte[] apply(ByteArrayWrapper t) {
 				return t.getData();
 			}
-		});
+		}).toList();
 		return this.compressor.compressData(dictionary, data);
 	}
 	

@@ -10,11 +10,9 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import com.cyberSAKura.service.user.exception.UsernameNotFoundException;
 import com.cyberSAKura.service.user.exception.model.DescribedRuntimeException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 @ControllerAdvice
 public class ExceptionController {
-	private ObjectMapper mapper = new ObjectMapper();
 	private Logger log = Logger.getLogger(this.getClass().getName());
 	
 	public void logErr(DescribedRuntimeException ex) {
