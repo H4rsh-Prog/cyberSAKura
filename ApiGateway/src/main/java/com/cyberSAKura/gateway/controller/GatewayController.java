@@ -2,7 +2,6 @@ package com.cyberSAKura.gateway.controller;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -15,7 +14,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 @RestController
 public class GatewayController {
 	private ObjectMapper mapper = new ObjectMapper();
-	@Autowired DiscoveryClient lbClient;
+	final DiscoveryClient lbClient;
+
+	GatewayController(DiscoveryClient lbClient) {
+		this.lbClient = lbClient;
+	}
 	
 	@GetMapping("/")
 	public Object routes() throws JsonMappingException, JsonProcessingException {

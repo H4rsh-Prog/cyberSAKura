@@ -1,6 +1,5 @@
 package com.cyberSAKura.gateway.config;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -16,11 +15,14 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import com.cyberSAKura.gateway.jwtauth.JwtFilter;
-import com.cyberSAKura.gateway.userauth.UserDetailsServiceImpl;
 
 @Configuration
 public class SecurityConfig {
-	@Autowired JwtFilter jwtFilter;
+	final JwtFilter jwtFilter;
+
+	SecurityConfig(JwtFilter jwtFilter) {
+		this.jwtFilter = jwtFilter;
+	}
 	
 	@Bean
 	SecurityFilterChain getSecurityFilterChain(HttpSecurity http) {
@@ -41,14 +43,10 @@ public class SecurityConfig {
 		return config.getAuthenticationManager();
 	}
 		
-	AuthenticationProvider getAuthenticationProvider() {
-		DaoAuthenticationProvider provider = new DaoAuthenticationProvider(getUserDetailsService());
+	AuthenticationProvider getAuthenticationProvider(UserDetailsService uds) {
+		DaoAuthenticationProvider provider = new DaoAuthenticationProvider(uds);
 		provider.setPasswordEncoder(getBCryptPasswordEncoder());
 		return provider;
-	}
-	
-	UserDetailsService getUserDetailsService() {
-		return new UserDetailsServiceImpl();
 	}
 	
 	BCryptPasswordEncoder getBCryptPasswordEncoder() {

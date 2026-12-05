@@ -3,7 +3,6 @@ package com.cyberSAKura.service.user.service;
 import java.util.Optional;
 import java.util.logging.Logger;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.cyberSAKura.service.user.dto.UserEntity;
@@ -12,8 +11,12 @@ import com.cyberSAKura.service.user.exception.UsernameNotFoundException;
 
 @Service
 public class UserService {
-	@Autowired UserRepository repo;
+	final UserRepository repo;
 	private Logger log = Logger.getLogger(this.getClass().getName());
+
+	UserService(UserRepository repo) {
+		this.repo = repo;
+	}
 	
 	public void saveUser(UserEntity entity) {
 		this.repo.save(entity);
